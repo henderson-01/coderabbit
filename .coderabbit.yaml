@@ -39,3 +39,10 @@ reviews:
       instructions: |
         - Ensure bash scripts use `set -euo pipefail` for safety.
         - Suggest modern Bash practices over outdated POSIX conventions where applicable.
+
+    # 💠 POWERSHELL SPECIFIC RULES
+    - path: "**/*.{ps1,psm1}"
+      instructions: |
+        - Ensure scripts set `$ErrorActionPreference = 'Stop'` or use `-ErrorAction Stop` for reliable error handling.
+        - Suggest approved PowerShell verbs (`Get-Verb`) and proper parameter validation (`[CmdletBinding()]`, `[Parameter()]`).
+        - Flag risky patterns like `Invoke-Expression` or unescaped strings passed to external commands.
